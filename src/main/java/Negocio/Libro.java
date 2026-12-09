@@ -1,7 +1,5 @@
 package Negocio;
 
-import java.io.IOException;
-import java.io.ObjectInputStream;
 import java.io.Serializable;
 
 public class Libro implements Serializable, Comparable<Libro> {
@@ -16,14 +14,9 @@ public class Libro implements Serializable, Comparable<Libro> {
     private String titulo;
     private String autor;
     private String edicion;
-    private int paginas;
-    private int anio;
-    private int tomo;
-    private VectorNbits atributosNumericos;
+    private final VectorNbits atributosNumericos;
     private String editorial;
-    /** Conservado únicamente para migrar archivos creados antes del TDA Bitwise. */
-    private int estado;
-    private Bitwise estadoBits;
+    private final Bitwise estadoBits;
 
     public Libro(String codigo, String titulo, String autor, String edicion, int paginas,
                  int anio, int tomo, String editorial) {
@@ -93,16 +86,4 @@ public class Libro implements Serializable, Comparable<Libro> {
 
     @Override
     public int compareTo(Libro otro) { return codigo.compareToIgnoreCase(otro.codigo); }
-
-    /** Convierte automáticamente libros guardados por la versión anterior. */
-    private void readObject(ObjectInputStream entrada) throws IOException, ClassNotFoundException {
-        entrada.defaultReadObject();
-        if (atributosNumericos == null) {
-            atributosNumericos = new VectorNbits(3, 20);
-            atributosNumericos.insertar(paginas, 1);
-            atributosNumericos.insertar(anio, 2);
-            atributosNumericos.insertar(tomo, 3);
-        }
-        if (estadoBits == null) estadoBits = new Bitwise(estado);
-    }
 }

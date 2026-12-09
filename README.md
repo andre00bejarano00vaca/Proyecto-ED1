@@ -13,7 +13,7 @@ Implementación basada en los requisitos de `PROYECTO FINAL DE ESTRUCTURA DE DAT
 
 ## Persistencia
 
-Todo el estado se serializa en `biblioteca.dat`. Al cargar un archivo creado por la versión anterior, sus `ArrayList` se migran automáticamente a `ListaG` y los atributos numéricos antiguos de los libros se trasladan a `VectorNbits`.
+Todo el estado se serializa en `biblioteca.dat`, incluidas las cuatro colecciones `ListaG`, los atributos almacenados con `Bitwise` y `VectorNbits` y el contador de préstamos.
 
 ## Compilar y ejecutar
 

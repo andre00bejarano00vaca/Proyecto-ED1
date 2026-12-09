@@ -77,6 +77,8 @@ public class PruebaEstructuras {
         verificar(recuperado.getLibros().get(0).getPaginas() == 550, "VectorNbits no sobrevivió a la serialización");
         verificar(recuperado.getLibros().get(0).getEstadoBits() != null
                 && recuperado.getLibros().get(0).tieneEstado(Libro.DISPONIBLE), "Bitwise no sobrevivió a la serialización");
+        verificar(recuperado.getPrestatarios().get(0).getSexo().equals("Masculino"),
+                "El sexo del prestatario no sobrevivió a la serialización");
         verificar(recuperado.getPrestamos().size() == 1 && recuperado.getPrestamos().get(0).estaDevuelto(),
                 "La transacción no se reconstruyó");
     }
@@ -127,6 +129,15 @@ public class PruebaEstructuras {
                 "El sexo masculino no se almacenó con el bit 0");
         verificar(femenino.getSexoBit() == 1 && femenino.getSexo().equals("Femenino"),
                 "El sexo femenino no se almacenó con el bit 1");
+
+        LocalDate nacimiento = LocalDate.of(2000, 1, 1);
+        Prestatario prestatario = new Prestatario("PRE-1", "Alex", "CI-1", nacimiento, "m", "0700");
+        verificar(prestatario.getSexo().equals("Masculino"), "No se interpretó el sexo masculino");
+        prestatario.actualizar("Alex", "CI-1", nacimiento, "F", "0700");
+        verificar(prestatario.getSexo().equals("Femenino"), "No se actualizó el sexo femenino");
+        prestatario.actualizar("Alex", "CI-1", nacimiento, "Sin especificar", "0700");
+        verificar(prestatario.getSexo().equals("Sin especificar"),
+                "Se perdió un valor de sexo fuera de las dos opciones compactadas");
     }
 
     private static void probarBusquedasEstadosYReportes() {

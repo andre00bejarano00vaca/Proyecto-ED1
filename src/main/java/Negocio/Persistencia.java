@@ -17,7 +17,6 @@ public class Persistencia {
         try (ObjectInputStream entrada = new ObjectInputStream(Files.newInputStream(archivo))) {
             Object objeto = entrada.readObject();
             if (!(objeto instanceof SistemaDatos datos)) throw new IOException("Formato de archivo no reconocido");
-            datos.normalizarEstructuras();
             return datos;
         } catch (ClassNotFoundException | ClassCastException e) {
             throw new IOException("No se pudo reconstruir la información guardada", e);

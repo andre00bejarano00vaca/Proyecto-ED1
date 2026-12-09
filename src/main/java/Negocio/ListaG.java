@@ -2,6 +2,11 @@ package Negocio;
 
 import java.io.Serializable;
 import java.util.AbstractList;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+import java.util.function.Consumer;
+import java.util.function.Predicate;
 import java.util.Iterator;
 import java.util.NoSuchElementException;
 
@@ -21,7 +26,9 @@ public class ListaG<T extends Comparable<? super T>> extends AbstractList<T> imp
     public int size() { return cantidad; }
 
     @Override
-    public boolean add(T dato) {
+    public boolean add(T dato) { return insertar(dato); }
+
+    public boolean insertar(T dato) {
         if (dato == null) throw new IllegalArgumentException("La lista no admite datos nulos");
         NodoGP<T> anterior = null;
         NodoGP<T> actual = cabeza;
@@ -39,7 +46,31 @@ public class ListaG<T extends Comparable<? super T>> extends AbstractList<T> imp
         return true;
     }
 
-    public void insertar(T dato) { add(dato); }
+    public boolean buscar(Predicate<? super T> criterio) {
+        return buscarObj(criterio).isPresent();
+    }
+
+    public Optional<T> buscarObj(Predicate<? super T> criterio) {
+        for (T dato : this) {
+            if (criterio.test(dato)) return Optional.of(dato);
+        }
+        return Optional.empty();
+    }
+
+    /** Actualiza el dato encontrado conservando la clave con la que se ordena la lista. */
+    public boolean modificar(Predicate<? super T> criterio, Consumer<? super T> cambio) {
+        Optional<T> encontrado = buscarObj(criterio);
+        encontrado.ifPresent(cambio);
+        return encontrado.isPresent();
+    }
+
+    public List<T> filtrar(Predicate<? super T> criterio) {
+        List<T> resultados = new ArrayList<>();
+        for (T dato : this) {
+            if (criterio.test(dato)) resultados.add(dato);
+        }
+        return List.copyOf(resultados);
+    }
 
     public T getDato(int posicion) {
         if (posicion < 0 || posicion >= cantidad) throw new IndexOutOfBoundsException("Posición fuera de rango");
@@ -58,7 +89,11 @@ public class ListaG<T extends Comparable<? super T>> extends AbstractList<T> imp
     }
 
     @Override
-    public boolean remove(Object buscado) {
+    public boolean remove(Object buscado) { return eliminarDato(buscado); }
+
+    public boolean eliminar(T buscado) { return eliminarDato(buscado); }
+
+    private boolean eliminarDato(Object buscado) {
         NodoGP<T> anterior = null;
         NodoGP<T> actual = cabeza;
         while (actual != null && !actual.getDato().equals(buscado)) {

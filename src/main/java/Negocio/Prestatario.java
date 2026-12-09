@@ -1,9 +1,8 @@
 package Negocio;
 
 import java.io.Serializable;
-import java.io.IOException;
-import java.io.ObjectInputStream;
 import java.time.LocalDate;
+import java.util.Locale;
 
 public class Prestatario implements Serializable, Comparable<Prestatario> {
     private static final long serialVersionUID = 1L;
@@ -13,11 +12,10 @@ public class Prestatario implements Serializable, Comparable<Prestatario> {
     private String nombre;
     private String ci;
     private LocalDate fechaNacimiento;
-    private String sexo;
+    private String sexoAlternativo;
+    private Bitwise sexoBits;
     private String telefono;
-    /** Conservado únicamente para migrar archivos creados antes del TDA Bitwise. */
-    private int estado = ACTIVO;
-    private Bitwise estadoBits = new Bitwise(ACTIVO);
+    private final Bitwise estadoBits = new Bitwise(ACTIVO);
 
     public Prestatario(String codigo, String nombre, String ci, LocalDate fechaNacimiento,
                        String sexo, String telefono) {
@@ -36,8 +34,17 @@ public class Prestatario implements Serializable, Comparable<Prestatario> {
         if (fechaNacimiento == null || fechaNacimiento.isAfter(LocalDate.now()))
             throw new IllegalArgumentException("Fecha de nacimiento inválida");
         this.fechaNacimiento = fechaNacimiento;
-        this.sexo = requerido(sexo, "sexo");
+        establecerSexo(requerido(sexo, "sexo"));
         this.telefono = requerido(telefono, "teléfono");
+    }
+
+    private void establecerSexo(String valor) {
+        sexoBits = switch (valor.toLowerCase(Locale.ROOT)) {
+            case "m", "masculino" -> new Bitwise(Estudiante.MASCULINO);
+            case "f", "femenino" -> new Bitwise(Estudiante.FEMENINO);
+            default -> null;
+        };
+        sexoAlternativo = sexoBits == null ? valor : null;
     }
 
     public boolean estaActivo() { return estadoBits.tieneAlguno(ACTIVO); }
@@ -49,21 +56,19 @@ public class Prestatario implements Serializable, Comparable<Prestatario> {
     public String getNombre() { return nombre; }
     public String getCi() { return ci; }
     public LocalDate getFechaNacimiento() { return fechaNacimiento; }
-    public String getSexo() { return sexo; }
+    public String getSexo() {
+        if (sexoBits == null) return sexoAlternativo;
+        return sexoBits.getBit(1) == Estudiante.FEMENINO ? "Femenino" : "Masculino";
+    }
     public String getTelefono() { return telefono; }
     public Bitwise getEstadoBits() { return estadoBits; }
 
     @Override
     public int compareTo(Prestatario otro) { return codigo.compareToIgnoreCase(otro.codigo); }
 
-    private void readObject(ObjectInputStream entrada) throws IOException, ClassNotFoundException {
-        entrada.defaultReadObject();
-        if (estadoBits == null) estadoBits = new Bitwise(estado);
-    }
-
     @Override
     public String toString() {
         return "%s | %s | CI %s | nac. %s | %s | tel. %s | %s"
-                .formatted(codigo, nombre, ci, fechaNacimiento, sexo, telefono, estaActivo() ? "ACTIVO" : "INACTIVO");
+                .formatted(codigo, nombre, ci, fechaNacimiento, getSexo(), telefono, estaActivo() ? "ACTIVO" : "INACTIVO");
     }
 }

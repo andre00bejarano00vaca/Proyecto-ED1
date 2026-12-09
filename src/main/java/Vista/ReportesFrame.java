@@ -1,10 +1,8 @@
 package Vista;
 
 import Negocio.BibliotecaService;
-import Negocio.Prestamo;
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
-import java.time.LocalDate;
 import java.util.List;
 import javax.swing.*;
 
@@ -27,13 +25,11 @@ public class ReportesFrame extends JFrame {
     private void generar() {
         int seleccionado = tipo.getSelectedIndex();
         if (seleccionado == 0) resultado.setText(unir(servicio.libros()));
-        else if (seleccionado == 1) resultado.setText(unir(servicio.libros().stream()
-                .filter(l -> l.tieneEstado(Negocio.Libro.PRESTADO)).toList()));
+        else if (seleccionado == 1) resultado.setText(unir(servicio.librosPrestados()));
         else if (seleccionado == 2) resultado.setText(unir(servicio.activos()));
         else if (seleccionado == 3) resultado.setText(unir(servicio.estudiantesConPrestamos()));
         else if (seleccionado == 4) resultado.setText(unir(servicio.librosPrestadosPorPrestatario()));
-        else if (seleccionado == 5) resultado.setText(unir(servicio.activos().stream()
-                .filter(p -> p.getFechaDevolucionPrevista().isBefore(LocalDate.now())).toList()));
+        else if (seleccionado == 5) resultado.setText(unir(servicio.vencidos()));
         else {
             try { resultado.setText(unir(servicio.porPrestatario(filtro.getText().trim()))); }
             catch (Exception ex) { JOptionPane.showMessageDialog(this, ex.getMessage(), "Reporte", JOptionPane.WARNING_MESSAGE); }

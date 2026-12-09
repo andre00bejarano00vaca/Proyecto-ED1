@@ -1,8 +1,6 @@
 package Negocio;
 
 import java.io.Serializable;
-import java.io.IOException;
-import java.io.ObjectInputStream;
 import java.time.LocalDate;
 
 public class Estudiante implements Serializable, Comparable<Estudiante> {
@@ -18,14 +16,10 @@ public class Estudiante implements Serializable, Comparable<Estudiante> {
     private LocalDate fechaNacimiento;
     private String carrera;
     private String facultad;
-    /** Conservado para migrar archivos anteriores, que guardaban el sexo como texto. */
-    private String sexo;
     private Bitwise sexoBits;
     private String telefono;
     private String direccion;
-    /** Conservado únicamente para migrar archivos creados antes del TDA Bitwise. */
-    private int estado = ACTIVO;
-    private Bitwise estadoBits = new Bitwise(ACTIVO);
+    private final Bitwise estadoBits = new Bitwise(ACTIVO);
 
     public Estudiante(String registro, String ci, String nombre, LocalDate fechaNacimiento,
                       String carrera, String facultad, String sexo, String telefono, String direccion) {
@@ -59,7 +53,6 @@ public class Estudiante implements Serializable, Comparable<Estudiante> {
         else if (normalizado.equalsIgnoreCase("M") || normalizado.equalsIgnoreCase("Masculino")) femenino = false;
         else throw new IllegalArgumentException("El sexo debe ser Masculino o Femenino");
         sexoBits = new Bitwise(femenino ? FEMENINO : MASCULINO);
-        sexo = femenino ? "Femenino" : "Masculino";
     }
 
     public boolean tieneEstado(int bandera) { return estadoBits.tieneAlguno(bandera); }
@@ -86,15 +79,9 @@ public class Estudiante implements Serializable, Comparable<Estudiante> {
     @Override
     public int compareTo(Estudiante otro) { return registro.compareToIgnoreCase(otro.registro); }
 
-    private void readObject(ObjectInputStream entrada) throws IOException, ClassNotFoundException {
-        entrada.defaultReadObject();
-        if (estadoBits == null) estadoBits = new Bitwise(estado);
-        if (sexoBits == null) establecerSexo(sexo);
-    }
-
     @Override
     public String toString() {
         return "%s | CI %s | %s | nac. %s | %s - %s | %s | tel. %s | %s | %s"
-                .formatted(registro, ci, nombre, fechaNacimiento, carrera, facultad, sexo, telefono, direccion, descripcionEstado());
+                .formatted(registro, ci, nombre, fechaNacimiento, carrera, facultad, getSexo(), telefono, direccion, descripcionEstado());
     }
 }
