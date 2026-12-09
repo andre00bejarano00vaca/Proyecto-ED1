@@ -3,6 +3,7 @@ package Negocio;
 import java.io.Serializable;
 
 public class Libro implements Serializable, Comparable<Libro> {
+
     private static final long serialVersionUID = 1L;
 
     public static final int DISPONIBLE = 1;
@@ -19,14 +20,20 @@ public class Libro implements Serializable, Comparable<Libro> {
     private final Bitwise estadoBits;
 
     public Libro(String codigo, String titulo, String autor, String edicion, int paginas,
-                 int anio, int tomo, String editorial) {
+            int anio, int tomo, String editorial) {
         this.codigo = textoObligatorio(codigo, "código");
         this.titulo = textoObligatorio(titulo, "título");
         this.autor = textoObligatorio(autor, "autor");
         this.edicion = textoObligatorio(edicion, "edición");
-        if (paginas <= 0) throw new IllegalArgumentException("Las páginas deben ser mayores a cero");
-        if (anio <= 0) throw new IllegalArgumentException("El año debe ser mayor a cero");
-        if (tomo <= 0) throw new IllegalArgumentException("El tomo debe ser mayor a cero");
+        if (paginas <= 0) {
+            throw new IllegalArgumentException("Las páginas deben ser mayores a cero");
+        }
+        if (anio <= 0) {
+            throw new IllegalArgumentException("El año debe ser mayor a cero");
+        }
+        if (tomo <= 0) {
+            throw new IllegalArgumentException("El tomo debe ser mayor a cero");
+        }
         this.atributosNumericos = new VectorNbits(3, 20);
         this.atributosNumericos.insertar(paginas, 1);
         this.atributosNumericos.insertar(anio, 2);
@@ -36,13 +43,23 @@ public class Libro implements Serializable, Comparable<Libro> {
     }
 
     private static String textoObligatorio(String valor, String campo) {
-        if (valor == null || valor.isBlank()) throw new IllegalArgumentException("El " + campo + " es obligatorio");
+        if (valor == null || valor.isBlank()) {
+            throw new IllegalArgumentException("El " + campo + " es obligatorio");
+        }
         return valor.trim();
     }
 
-    public boolean tieneEstado(int bandera) { return estadoBits.tieneAlguno(bandera); }
-    public void activarEstado(int bandera) { estadoBits.activarMascara(bandera); }
-    public void desactivarEstado(int bandera) { estadoBits.desactivarMascara(bandera); }
+    public boolean tieneEstado(int bandera) {
+        return estadoBits.tieneAlguno(bandera);
+    }
+
+    public void activarEstado(int bandera) {
+        estadoBits.activarMascara(bandera);
+    }
+
+    public void desactivarEstado(int bandera) {
+        estadoBits.desactivarMascara(bandera);
+    }
 
     public String descripcionEstado() {
         StringBuilder resultado = new StringBuilder();
@@ -55,28 +72,89 @@ public class Libro implements Serializable, Comparable<Libro> {
 
     private void agregarEstado(StringBuilder texto, int bandera, String nombre) {
         if (tieneEstado(bandera)) {
-            if (texto.length() > 0) texto.append(" | ");
+            if (texto.length() > 0) {
+                texto.append(" | ");
+            }
             texto.append(nombre);
         }
     }
 
-    public String getCodigo() { return codigo; }
-    public String getTitulo() { return titulo; }
-    public String getAutor() { return autor; }
-    public String getEdicion() { return edicion; }
-    public int getPaginas() { return atributosNumericos.sacar(1); }
-    public int getAnio() { return atributosNumericos.sacar(2); }
-    public int getTomo() { return atributosNumericos.sacar(3); }
-    public String getEditorial() { return editorial; }
-    public int getEstado() { return estadoBits.getValor(); }
-    public Bitwise getEstadoBits() { return estadoBits; }
-    public void setTitulo(String titulo) { this.titulo = textoObligatorio(titulo, "título"); }
-    public void setAutor(String autor) { this.autor = textoObligatorio(autor, "autor"); }
-    public void setEdicion(String edicion) { this.edicion = textoObligatorio(edicion, "edición"); }
-    public void setPaginas(int paginas) { if (paginas <= 0) throw new IllegalArgumentException("Páginas inválidas"); atributosNumericos.insertar(paginas, 1); }
-    public void setAnio(int anio) { if (anio <= 0) throw new IllegalArgumentException("Año inválido"); atributosNumericos.insertar(anio, 2); }
-    public void setTomo(int tomo) { if (tomo <= 0) throw new IllegalArgumentException("Tomo inválido"); atributosNumericos.insertar(tomo, 3); }
-    public void setEditorial(String editorial) { this.editorial = textoObligatorio(editorial, "editorial"); }
+    public String getCodigo() {
+        return codigo;
+    }
+
+    public String getTitulo() {
+        return titulo;
+    }
+
+    public String getAutor() {
+        return autor;
+    }
+
+    public String getEdicion() {
+        return edicion;
+    }
+
+    public int getPaginas() {
+        return atributosNumericos.sacar(1);
+    }
+
+    public int getAnio() {
+        return atributosNumericos.sacar(2);
+    }
+
+    public int getTomo() {
+        return atributosNumericos.sacar(3);
+    }
+
+    public String getEditorial() {
+        return editorial;
+    }
+
+    public int getEstado() {
+        return estadoBits.getValor();
+    }
+
+    public Bitwise getEstadoBits() {
+        return estadoBits;
+    }
+
+    public void setTitulo(String titulo) {
+        this.titulo = textoObligatorio(titulo, "título");
+    }
+
+    public void setAutor(String autor) {
+        this.autor = textoObligatorio(autor, "autor");
+    }
+
+    public void setEdicion(String edicion) {
+        this.edicion = textoObligatorio(edicion, "edición");
+    }
+
+    public void setPaginas(int paginas) {
+        if (paginas <= 0) {
+            throw new IllegalArgumentException("Páginas inválidas");
+        }
+        atributosNumericos.insertar(paginas, 1);
+    }
+
+    public void setAnio(int anio) {
+        if (anio <= 0) {
+            throw new IllegalArgumentException("Año inválido");
+        }
+        atributosNumericos.insertar(anio, 2);
+    }
+
+    public void setTomo(int tomo) {
+        if (tomo <= 0) {
+            throw new IllegalArgumentException("Tomo inválido");
+        }
+        atributosNumericos.insertar(tomo, 3);
+    }
+
+    public void setEditorial(String editorial) {
+        this.editorial = textoObligatorio(editorial, "editorial");
+    }
 
     @Override
     public String toString() {
@@ -85,5 +163,7 @@ public class Libro implements Serializable, Comparable<Libro> {
     }
 
     @Override
-    public int compareTo(Libro otro) { return codigo.compareToIgnoreCase(otro.codigo); }
+    public int compareTo(Libro otro) {
+        return codigo.compareToIgnoreCase(otro.codigo);
+    }
 }

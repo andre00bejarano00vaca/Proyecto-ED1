@@ -19,8 +19,16 @@ Todo el estado se serializa en `biblioteca.dat`, incluidas las cuatro coleccione
 
 ```bash
 mvn -q package
-java -cp target/classes Vista.BibliotecaApp
+java -cp target/classes com.mycompany.examen.BibliotecaApp
 ```
+
+## Abrir los datos de ejemplo
+
+```bash
+java -cp target/classes com.mycompany.examen.BibliotecaApp biblioteca-ejemplo.dat
+```
+
+El archivo de ejemplo contiene libros, estudiantes, prestatarios y préstamos ficticios. Incluye un préstamo vigente, uno vencido y uno devuelto para recorrer los reportes. Puedes editar una copia del archivo para practicar.
 
 ## Ejecutar las pruebas de estructuras
 

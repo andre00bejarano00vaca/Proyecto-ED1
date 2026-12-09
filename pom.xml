@@ -11,6 +11,6 @@
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.release>17</maven.compiler.release>
-        <exec.mainClass>Vista.BibliotecaApp</exec.mainClass>
+        <exec.mainClass>com.mycompany.examen.BibliotecaApp</exec.mainClass>
     </properties>
 </project>

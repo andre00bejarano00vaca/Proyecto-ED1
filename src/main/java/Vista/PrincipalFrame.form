@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<Form version="1.3" maxVersion="1.9" type="org.netbeans.modules.form.forminfo.JFrameFormInfo">
+  <Properties>
+    <Property name="defaultCloseOperation" type="int" value="0" />
+    <Property name="title" type="java.lang.String" value="Biblioteca | Panel principal" />
+  </Properties>
+  <SyntheticProperties>
+    <SyntheticProperty name="formSizePolicy" type="int" value="1" />
+    <SyntheticProperty name="generateCenter" type="boolean" value="false" />
+  </SyntheticProperties>
+  <AuxValues>
+    <AuxValue name="FormSettings_generateFQN" type="java.lang.Boolean" value="true" />
+    <AuxValue name="FormSettings_variablesLocal" type="java.lang.Boolean" value="false" />
+    <AuxValue name="FormSettings_variablesModifier" type="java.lang.Integer" value="2" />
+    <AuxValue name="FormSettings_listenerGenerationStyle" type="java.lang.Integer" value="3" />
+  </AuxValues>
+  <Layout class="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout" />
+  <SubComponents>
+    <Container class="javax.swing.JPanel" name="raiz">
+      <Constraints>
+        <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout" value="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout$BorderConstraintsDescription">
+          <BorderConstraints direction="Center" />
+        </Constraint>
+      </Constraints>
+      <Layout class="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout">
+        <Property name="horizontalGap" type="int" value="24" />
+        <Property name="verticalGap" type="int" value="24" />
+      </Layout>
+      <SubComponents>
+        <Container class="javax.swing.JPanel" name="encabezado">
+          <Properties>
+            <Property name="opaque" type="boolean" value="false" />
+          </Properties>
+          <Constraints>
+            <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout" value="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout$BorderConstraintsDescription">
+              <BorderConstraints direction="North" />
+            </Constraint>
+          </Constraints>
+          <Layout class="org.netbeans.modules.form.compat2.layouts.DesignGridLayout">
+            <Property name="rows" type="int" value="2" />
+            <Property name="columns" type="int" value="1" />
+            <Property name="horizontalGap" type="int" value="0" />
+            <Property name="verticalGap" type="int" value="5" />
+          </Layout>
+          <SubComponents>
+            <Component class="javax.swing.JLabel" name="titulo">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Sistema de biblioteca" />
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JLabel" name="subtitulo">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="Administra el catálogo, los lectores y los préstamos." />
+              </Properties>
+            </Component>
+          </SubComponents>
+        </Container>
+        <Container class="javax.swing.JPanel" name="tarjetas">
+          <Properties>
+            <Property name="opaque" type="boolean" value="false" />
+          </Properties>
+          <Constraints>
+            <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout" value="org.netbeans.modules.form.compat2.layouts.DesignBorderLayout$BorderConstraintsDescription">
+              <BorderConstraints direction="Center" />
+            </Constraint>
+          </Constraints>
+          <Layout class="org.netbeans.modules.form.compat2.layouts.DesignGridLayout">
+            <Property name="rows" type="int" value="2" />
+            <Property name="columns" type="int" value="3" />
+            <Property name="horizontalGap" type="int" value="14" />
+            <Property name="verticalGap" type="int" value="14" />
+          </Layout>
+          <SubComponents>
+            <Component class="javax.swing.JButton" name="libros">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="&lt;html&gt;&lt;div style='text-align:left;padding:8px'&gt;&lt;b style='font-size:16px'&gt;Libros&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;span style='color:#596273'&gt;Registrar, consultar y retirar títulos.&lt;/span&gt;&lt;/div&gt;&lt;/html&gt;" />
+                <Property name="horizontalAlignment" type="int" value="2" />
+                <Property name="focusPainted" type="boolean" value="false" />
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JButton" name="estudiantes">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="&lt;html&gt;&lt;div style='text-align:left;padding:8px'&gt;&lt;b style='font-size:16px'&gt;Estudiantes&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;span style='color:#596273'&gt;Gestionar lectores y su estado.&lt;/span&gt;&lt;/div&gt;&lt;/html&gt;" />
+                <Property name="horizontalAlignment" type="int" value="2" />
+                <Property name="focusPainted" type="boolean" value="false" />
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JButton" name="prestatarios">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="&lt;html&gt;&lt;div style='text-align:left;padding:8px'&gt;&lt;b style='font-size:16px'&gt;Prestatarios&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;span style='color:#596273'&gt;Administrar responsables de préstamo.&lt;/span&gt;&lt;/div&gt;&lt;/html&gt;" />
+                <Property name="horizontalAlignment" type="int" value="2" />
+                <Property name="focusPainted" type="boolean" value="false" />
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JButton" name="prestamos">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="&lt;html&gt;&lt;div style='text-align:left;padding:8px'&gt;&lt;b style='font-size:16px'&gt;Préstamos&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;span style='color:#596273'&gt;Registrar préstamos y devoluciones.&lt;/span&gt;&lt;/div&gt;&lt;/html&gt;" />
+                <Property name="horizontalAlignment" type="int" value="2" />
+                <Property name="focusPainted" type="boolean" value="false" />
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JButton" name="reportes">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="&lt;html&gt;&lt;div style='text-align:left;padding:8px'&gt;&lt;b style='font-size:16px'&gt;Reportes&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;span style='color:#596273'&gt;Revisar inventario y actividad.&lt;/span&gt;&lt;/div&gt;&lt;/html&gt;" />
+                <Property name="horizontalAlignment" type="int" value="2" />
+                <Property name="focusPainted" type="boolean" value="false" />
+              </Properties>
+            </Component>
+            <Component class="javax.swing.JButton" name="guardarSalir">
+              <Properties>
+                <Property name="text" type="java.lang.String" value="&lt;html&gt;&lt;div style='text-align:left;padding:8px'&gt;&lt;b style='font-size:16px'&gt;Guardar y salir&lt;/b&gt;&lt;br&gt;&lt;br&gt;&lt;span style='color:#596273'&gt;Guardar los cambios del sistema.&lt;/span&gt;&lt;/div&gt;&lt;/html&gt;" />
+                <Property name="horizontalAlignment" type="int" value="2" />
+                <Property name="focusPainted" type="boolean" value="false" />
+              </Properties>
+            </Component>
+          </SubComponents>
+        </Container>
+      </SubComponents>
+    </Container>
+  </SubComponents>
+</Form>

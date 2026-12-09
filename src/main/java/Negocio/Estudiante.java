@@ -4,6 +4,7 @@ import java.io.Serializable;
 import java.time.LocalDate;
 
 public class Estudiante implements Serializable, Comparable<Estudiante> {
+
     private static final long serialVersionUID = 1L;
     public static final int ACTIVO = 1;
     public static final int SANCIONADO = 1 << 1;
@@ -22,22 +23,25 @@ public class Estudiante implements Serializable, Comparable<Estudiante> {
     private final Bitwise estadoBits = new Bitwise(ACTIVO);
 
     public Estudiante(String registro, String ci, String nombre, LocalDate fechaNacimiento,
-                      String carrera, String facultad, String sexo, String telefono, String direccion) {
+            String carrera, String facultad, String sexo, String telefono, String direccion) {
         this.registro = requerido(registro, "registro");
         actualizar(ci, nombre, fechaNacimiento, carrera, facultad, sexo, telefono, direccion);
     }
 
     private static String requerido(String valor, String campo) {
-        if (valor == null || valor.isBlank()) throw new IllegalArgumentException("El campo " + campo + " es obligatorio");
+        if (valor == null || valor.isBlank()) {
+            throw new IllegalArgumentException("El campo " + campo + " es obligatorio");
+        }
         return valor.trim();
     }
 
     public final void actualizar(String ci, String nombre, LocalDate fechaNacimiento, String carrera,
-                                 String facultad, String sexo, String telefono, String direccion) {
+            String facultad, String sexo, String telefono, String direccion) {
         this.ci = requerido(ci, "CI");
         this.nombre = requerido(nombre, "nombre");
-        if (fechaNacimiento == null || fechaNacimiento.isAfter(LocalDate.now()))
+        if (fechaNacimiento == null || fechaNacimiento.isAfter(LocalDate.now())) {
             throw new IllegalArgumentException("Fecha de nacimiento inválida");
+        }
         this.fechaNacimiento = fechaNacimiento;
         this.carrera = requerido(carrera, "carrera");
         this.facultad = requerido(facultad, "facultad");
@@ -49,35 +53,85 @@ public class Estudiante implements Serializable, Comparable<Estudiante> {
     private void establecerSexo(String valor) {
         String normalizado = requerido(valor, "sexo");
         boolean femenino;
-        if (normalizado.equalsIgnoreCase("F") || normalizado.equalsIgnoreCase("Femenino")) femenino = true;
-        else if (normalizado.equalsIgnoreCase("M") || normalizado.equalsIgnoreCase("Masculino")) femenino = false;
-        else throw new IllegalArgumentException("El sexo debe ser Masculino o Femenino");
+        if (normalizado.equalsIgnoreCase("F") || normalizado.equalsIgnoreCase("Femenino")) {
+            femenino = true;
+        } else if (normalizado.equalsIgnoreCase("M") || normalizado.equalsIgnoreCase("Masculino")) {
+            femenino = false;
+        } else {
+            throw new IllegalArgumentException("El sexo debe ser Masculino o Femenino");
+        }
         sexoBits = new Bitwise(femenino ? FEMENINO : MASCULINO);
     }
 
-    public boolean tieneEstado(int bandera) { return estadoBits.tieneAlguno(bandera); }
-    public void activarEstado(int bandera) { estadoBits.activarMascara(bandera); }
-    public void desactivarEstado(int bandera) { estadoBits.desactivarMascara(bandera); }
+    public boolean tieneEstado(int bandera) {
+        return estadoBits.tieneAlguno(bandera);
+    }
+
+    public void activarEstado(int bandera) {
+        estadoBits.activarMascara(bandera);
+    }
+
+    public void desactivarEstado(int bandera) {
+        estadoBits.desactivarMascara(bandera);
+    }
+
     public String descripcionEstado() {
         String estadoTexto = tieneEstado(ACTIVO) ? "ACTIVO" : "INACTIVO";
         return tieneEstado(SANCIONADO) ? estadoTexto + " | SANCIONADO" : estadoTexto;
     }
 
-    public String getRegistro() { return registro; }
-    public String getCi() { return ci; }
-    public String getNombre() { return nombre; }
-    public LocalDate getFechaNacimiento() { return fechaNacimiento; }
-    public String getCarrera() { return carrera; }
-    public String getFacultad() { return facultad; }
-    public String getSexo() { return getSexoBit() == FEMENINO ? "Femenino" : "Masculino"; }
-    public int getSexoBit() { return sexoBits.getBit(1); }
-    public String getTelefono() { return telefono; }
-    public String getDireccion() { return direccion; }
-    public int getEstado() { return estadoBits.getValor(); }
-    public Bitwise getEstadoBits() { return estadoBits; }
+    public String getRegistro() {
+        return registro;
+    }
+
+    public String getCi() {
+        return ci;
+    }
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    public LocalDate getFechaNacimiento() {
+        return fechaNacimiento;
+    }
+
+    public String getCarrera() {
+        return carrera;
+    }
+
+    public String getFacultad() {
+        return facultad;
+    }
+
+    public String getSexo() {
+        return getSexoBit() == FEMENINO ? "Femenino" : "Masculino";
+    }
+
+    public int getSexoBit() {
+        return sexoBits.getBit(1);
+    }
+
+    public String getTelefono() {
+        return telefono;
+    }
+
+    public String getDireccion() {
+        return direccion;
+    }
+
+    public int getEstado() {
+        return estadoBits.getValor();
+    }
+
+    public Bitwise getEstadoBits() {
+        return estadoBits;
+    }
 
     @Override
-    public int compareTo(Estudiante otro) { return registro.compareToIgnoreCase(otro.registro); }
+    public int compareTo(Estudiante otro) {
+        return registro.compareToIgnoreCase(otro.registro);
+    }
 
     @Override
     public String toString() {
